@@ -29,6 +29,7 @@ export default defineConfig(({ mode }) => ({
     environment: 'jsdom',
     setupFiles: ['src/setupTests.jsx'],
     exclude: [...configDefaults.exclude, 'templates/**'],
+    execArgv: ['--no-webstorage'],
     deps: {
       // Cedar's MockProviders loads Routes.jsx (and so the whole app) in every
       // test file; pre-bundling MUI keeps that from taking ~40s per file
