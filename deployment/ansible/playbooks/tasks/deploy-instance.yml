@@ -27,15 +27,6 @@
     group: "{{ linux_username }}"
     mode: "0750"
 
-# Workaround — remove when https://github.com/shenxn/protonmail-bridge-docker/issues/141 is fixed
-- name: Copy bridge Dockerfile workaround
-  ansible.builtin.copy:
-    src: ../../docker/Dockerfile.bridge
-    dest: "{{ instances_base }}/{{ instance.domain }}/Dockerfile.bridge"
-    owner: "{{ linux_username }}"
-    group: "{{ linux_username }}"
-    mode: "0640"
-
 - name: Template docker-compose.yml
   ansible.builtin.template:
     src: templates/docker-compose.instance.yml.j2
