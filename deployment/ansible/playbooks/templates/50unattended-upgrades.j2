@@ -18,7 +18,7 @@ Unattended-Upgrade::Automatic-Reboot-Time "{{ auto_updates_time | default('03:00
 
 // Send email on errors
 Unattended-Upgrade::Mail "{{ monitoring_email | default('') }}";
-Unattended-Upgrade::MailReport "on-change";
+Unattended-Upgrade::MailReport "only-on-error";
 
 // Remove unused dependencies
 Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
