@@ -1,5 +1,6 @@
 import fs from 'fs/promises'
 
+import { db } from 'api/src/lib/db'
 import axios from 'axios'
 import { wrapper } from 'axios-cookiejar-support'
 import dayjs from 'dayjs'
@@ -10,6 +11,8 @@ import lodash from 'lodash-es'
 import { CookieJar } from 'tough-cookie'
 
 import { sendEmail } from '../api/src/lib/email.ts'
+import { updateSettingsCache } from '../api/src/lib/settingsCache.js'
+import { decrypt } from '../api/src/lib/utils/decrypt.js'
 
 const apiHost = process.env.PUBLIC_URL
 const { set } = lodash
@@ -154,7 +157,7 @@ const logout = async () => {
   })
 }
 
-const importRecord = async (data) => {
+const importRecord = async ({ data }) => {
   const arrest = {
     custom_fields: {
       custody_status: 'Out of Custody',
@@ -217,17 +220,34 @@ export default async ({ args }) => {
       throw new Error('Please provide a file path as an argument.')
     }
     console.log(`Importing record from ${file}`)
-    const data = await fs.readFile(file, 'utf8')
-    const json = JSON.parse(data)
-    await importRecord(json)
+    const fileData = await fs.readFile(file, 'utf8')
+    const json = JSON.parse(fileData)
+    const shouldDecrypt = json.keyId && json.cipherText
+    const { formId, formVersion, submittedAt, data } = shouldDecrypt
+      ? await decrypt({ keyId: json.keyId, cipherText: json.cipherText })
+      : json
+    // console.log(
+    //   `Form ID: ${formId}, Form Version: ${formVersion}, Submitted At: ${submittedAt}`
+    // )
+    // console.log(`Data: ${JSON.stringify(data)}`)
+    await importRecord({ formId, formVersion, submittedAt, data })
     await logout()
   } catch (err) {
-    // console.error('Error during import:', err)
-    await sendEmail({
-      to: process.env.IMPORT_USERNAME,
-      subject: 'Arrest Intake Import error',
-      text: err.toString(),
-    })
+    // Scripts don't load site settings on startup, so load them here to give
+    // sendEmail the SMTP config. Don't let a notification failure hide the
+    // original import error.
+    try {
+      await updateSettingsCache(db)
+      await sendEmail({
+        to: process.env.IMPORT_USERNAME,
+        subject: 'Arrest Intake Import error',
+        text: err.toString(),
+      })
+    } catch (emailErr) {
+      console.error('Failed to send import error email:', emailErr)
+    } finally {
+      await db.$disconnect()
+    }
     throw err
   }
 }

@@ -22,11 +22,18 @@ export async function sendEmail({ to, subject, text }: Options) {
   const [host, portStr] = smtpHost.split(':')
   const port = portStr ? parseInt(portStr, 10) : 1025
 
-  if (!host || ['test', 'development'].includes(process.env.NODE_ENV || '')) {
+  if (['test', 'development'].includes(process.env.NODE_ENV || '')) {
     if (process.env.NODE_ENV === 'development') {
       // eslint-disable-next-line no-console
       console.warn({ to, subject, text })
     }
+    return
+  }
+
+  if (!host) {
+    console.error(
+      `No SMTP host configured - not sending email "${subject}" to ${to}`
+    )
     return
   }
 
