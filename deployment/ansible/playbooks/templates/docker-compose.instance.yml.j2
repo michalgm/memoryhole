@@ -26,10 +26,7 @@ services:
       - backend
 
   protonmail-bridge:
-    # image: shenxn/protonmail-bridge  # revert when https://github.com/shenxn/protonmail-bridge-docker/issues/141 is fixed
-    build:
-      context: .
-      dockerfile: Dockerfile.bridge
+    image: dancwilliams/protonmail-bridge
     container_name: pm_bridge_{{ instance.domain | replace('.', '-') }}
     restart: unless-stopped
     mem_limit: {{ instance.mem_limits['protonmail-bridge'] | default(container_mem_limits['protonmail-bridge']) }}
