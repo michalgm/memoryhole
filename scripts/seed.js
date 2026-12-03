@@ -106,7 +106,8 @@ export default async () => {
     await seedOptions('cities')
     await seedSiteHelp()
   } catch (error) {
-    console.warn('Please define your seed data.')
+    console.warn('Seeding failed.')
     console.error(error)
+    throw error
   }
 }
