@@ -7,15 +7,15 @@ import { updateSettingsCache } from 'src/lib/settingsCache'
 // import { filterArrestAccess } from 'src/services/arrests/arrests'
 // import { filterLogAccess } from 'src/services/logs/logs'
 
-const MUTATION_OPERATIONS = [
-  'create',
-  'update',
-  'delete',
-  'upsert',
-  'createMany',
-  'updateMany',
-  'deleteMany',
-]
+// const MUTATION_OPERATIONS = [
+//   'create',
+//   'update',
+//   'delete',
+//   'upsert',
+//   'createMany',
+//   'updateMany',
+//   'deleteMany',
+// ]
 // const bypassClient = new PrismaClient({
 //   log: emitLogLevels(['info', 'warn', 'error']),
 // })
@@ -28,24 +28,24 @@ const MUTATION_OPERATIONS = [
 
 export const settingsObserver = Prisma.defineExtension((client) => {
   client.registerInit((client) => updateSettingsCache(client))
+  return client
+  // return client.$extends({
+  //   name: 'settingsObserver',
+  //   query: {
+  //     siteSetting: {
+  //       async $allOperations({ operation, args, query }) {
+  //         const result = await query(args)
 
-  return client.$extends({
-    name: 'settingsObserver',
-    query: {
-      siteSetting: {
-        async $allOperations({ operation, args, query }) {
-          const result = await query(args)
-
-          // Only update cache for mutations. Awaited so the refresh query
-          // can't outlive the caller (e.g. a seed script that then disconnects)
-          if (MUTATION_OPERATIONS.includes(operation)) {
-            await updateSettingsCache(client)
-          }
-          return result
-        },
-      },
-    },
-  })
+  //         // Only update cache for mutations. Awaited so the refresh query
+  //         // can't outlive the caller (e.g. a seed script that then disconnects)
+  //         if (MUTATION_OPERATIONS.includes(operation)) {
+  //           await updateSettingsCache(client)
+  //         }
+  //         return result
+  //       },
+  //     },
+  //   },
+  // })
 })
 
 // export const accessFilter = Prisma.defineExtension((client) => {

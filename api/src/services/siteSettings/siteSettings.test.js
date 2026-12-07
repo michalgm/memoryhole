@@ -160,9 +160,12 @@ describe('smtp_pass encryption', () => {
           where: { id: 'smtp_pass' },
         })
 
-        if (value === 'original-password' || value === '') {
+        if (value === 'original-password') {
           expect(isEncrypted(stored.value)).toBe(true)
           expect(decrypt(stored.value)).toEqual(value)
+        } else if (value === '') {
+          expect(stored.value).toEqual('')
+          expect(isEncrypted(stored.value)).toBe(false)
         } else {
           expect(isEncrypted(stored.value)).toBe(true)
           expect(decrypt(stored.value)).toEqual('original-password')
