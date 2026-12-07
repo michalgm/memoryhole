@@ -5,6 +5,9 @@ import { cedar } from '@cedarjs/vite'
 
 import { version } from '../package.json'
 
+const nodeDefinesWebStorage =
+  Object.getOwnPropertyDescriptor(globalThis, 'localStorage') !== undefined
+
 export default defineConfig(({ mode }) => ({
   // cedar() only enables its Vitest plugins (MockRouter, MSW, cell mocks) in test mode
   plugins: [cedar({ mode })],
@@ -29,7 +32,7 @@ export default defineConfig(({ mode }) => ({
     environment: 'jsdom',
     setupFiles: ['src/setupTests.jsx'],
     exclude: [...configDefaults.exclude, 'templates/**'],
-    execArgv: ['--no-webstorage'],
+    execArgv: nodeDefinesWebStorage ? ['--no-experimental-webstorage'] : [],
     deps: {
       // Cedar's MockProviders loads Routes.jsx (and so the whole app) in every
       // test file; pre-bundling MUI keeps that from taking ~40s per file
