@@ -1,10 +1,12 @@
 import { keyBy, merge } from 'lodash-es'
 
 import { validate } from '@cedarjs/api'
+import { UserInputError } from '@cedarjs/graphql-server'
 
 import { encrypt } from 'src/lib/crypto'
 import { db } from 'src/lib/db'
 import { sendEmail } from 'src/lib/email'
+import { updateSettingsCache } from 'src/lib/settingsCache'
 
 import { settingsSchemas, transformSettings } from './siteSettings.validation'
 
@@ -23,9 +25,20 @@ const prepareUpdate = (input) => {
   if (!settingsSchemas[input.id]) {
     throw new Error(`Invalid setting id: ${input.id}`)
   }
-  settingsSchemas[input.id].parse(input.value)
+
+  try {
+    settingsSchemas[input.id].parse(input.value)
+  } catch (error) {
+    if (error.name === 'ZodError') {
+      throw new UserInputError(
+        error.issues.map((issue) => issue.message).join(', ')
+      )
+    }
+    throw new UserInputError(error.message)
+  }
   return input
 }
+
 export const siteSettings = async ({ ids } = {}) => {
   const where = ids ? { id: { in: ids } } : {}
   const settings = await db.siteSetting.findMany({ where })
@@ -42,20 +55,24 @@ export const siteSetting = ({ id }) => {
   })
 }
 
-export const createSiteSetting = ({ input }) => {
+export const createSiteSetting = async ({ input }) => {
   prepareUpdate(input)
-  return db.siteSetting.create({
+  const res = await db.siteSetting.create({
     data: input,
   })
+  await updateSettingsCache(db)
+  return res
 }
 
-export const upsertSiteSetting = ({ input }) => {
+export const upsertSiteSetting = async ({ input }) => {
   prepareUpdate(input)
-  return db.siteSetting.upsert({
+  const res = await db.siteSetting.upsert({
     where: { id: input.id },
     create: input,
     update: input,
   })
+  await updateSettingsCache(db)
+  return res
 }
 
 export const bulkUpsertSiteSetting = async ({ input }) => {
@@ -79,7 +96,7 @@ export const bulkUpsertSiteSetting = async ({ input }) => {
       }
       prepareUpdate(setting)
 
-      if (ENCRYPTED_SETTINGS.includes(setting.id)) {
+      if (ENCRYPTED_SETTINGS.includes(setting.id) && setting.value) {
         setting.value = encrypt(setting.value)
       }
 
@@ -91,20 +108,25 @@ export const bulkUpsertSiteSetting = async ({ input }) => {
     })
     return Promise.all(promises)
   })
+  await updateSettingsCache(db)
   return siteSettings()
 }
 
-export const updateSiteSetting = ({ id, input }) => {
+export const updateSiteSetting = async ({ id, input }) => {
   input = prepareUpdate({ id, ...input })
-  return db.siteSetting.update({
+  const res = await db.siteSetting.update({
     data: input,
     where: { id },
   })
+  await updateSettingsCache(db)
+  return res
 }
-export const deleteSiteSetting = ({ id }) => {
-  return db.siteSetting.delete({
+export const deleteSiteSetting = async ({ id }) => {
+  const res = await db.siteSetting.delete({
     where: { id },
   })
+  await updateSettingsCache(db)
+  return res
 }
 
 export const SiteSetting = {
