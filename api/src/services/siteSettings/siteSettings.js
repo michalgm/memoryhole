@@ -66,7 +66,7 @@ export const bulkUpsertSiteSetting = async ({ input }) => {
       // Never overwrite an encrypted setting with blank or sentinel — skip if unchanged
       if (
         ENCRYPTED_SETTINGS.includes(setting.id) &&
-        (!setting.value || setting.value === ENCRYPTED_SETTING_SENTINEL)
+        (setting.value == null || setting.value === ENCRYPTED_SETTING_SENTINEL)
       ) {
         return
       }
