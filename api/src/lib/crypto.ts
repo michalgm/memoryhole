@@ -48,5 +48,5 @@ export function decrypt(ciphertext: string): string {
 }
 
 export function isEncrypted(value: string): boolean {
-  return /^[0-9a-f]+:[0-9a-f]+:[0-9a-f]+$/.test(value)
+  return /^[0-9a-f]+:[0-9a-f]+:([0-9a-f]+)?$/.test(value)
 }
