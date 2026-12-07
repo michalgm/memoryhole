@@ -142,25 +142,32 @@ describe('smtp_pass encryption', () => {
   )
 
   scenario(
-    'bulkUpsertSiteSetting skips smtp_pass when value is blank',
+    'bulkUpsertSiteSetting skips smtp_pass when value is empty or __REDACTED__',
     async () => {
       mockCurrentUser({ name: 'Rob', id: 1 })
 
-      await bulkUpsertSiteSetting({
-        input: [{ id: 'smtp_pass', value: 'original-password' }],
-      })
-      const before = await db.siteSetting.findUnique({
-        where: { id: 'smtp_pass' },
-      })
+      for (const value of [
+        '',
+        'original-password',
+        null,
+        undefined,
+        ENCRYPTED_SETTING_SENTINEL,
+      ]) {
+        await bulkUpsertSiteSetting({
+          input: [{ id: 'smtp_pass', value }],
+        })
+        const stored = await db.siteSetting.findUnique({
+          where: { id: 'smtp_pass' },
+        })
 
-      await bulkUpsertSiteSetting({
-        input: [{ id: 'smtp_pass', value: '' }],
-      })
-      const after = await db.siteSetting.findUnique({
-        where: { id: 'smtp_pass' },
-      })
-
-      expect(after.value).toEqual(before.value)
+        if (value === 'original-password' || value === '') {
+          expect(isEncrypted(stored.value)).toBe(true)
+          expect(decrypt(stored.value)).toEqual(value)
+        } else {
+          expect(isEncrypted(stored.value)).toBe(true)
+          expect(decrypt(stored.value)).toEqual('original-password')
+        }
+      }
     }
   )
 
@@ -204,5 +211,25 @@ describe('smtp_pass encryption', () => {
       /Test email address/i
     )
     expect(sendEmail).not.toHaveBeenCalled()
+  })
+
+  scenario('bulkUpsertSiteSetting rejects an invalid smtp_host', async () => {
+    mockCurrentUser({ name: 'Rob', id: 1 })
+
+    await expect(
+      bulkUpsertSiteSetting({
+        input: [{ id: 'smtp_host', value: 'invalid-host' }],
+      })
+    ).rejects.toThrow(/Invalid SMTP host - must contain host and port/i)
+  })
+
+  scenario('bulkUpsertSiteSetting accepts a valid smtp_host', async () => {
+    mockCurrentUser({ name: 'Rob', id: 1 })
+
+    await expect(
+      bulkUpsertSiteSetting({
+        input: [{ id: 'smtp_host', value: 'smtp.example.com:587' }],
+      })
+    ).resolves.toBeDefined()
   })
 })
