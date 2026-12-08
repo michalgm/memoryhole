@@ -55,8 +55,6 @@ export const settingsSchemas = {
   smtp_secure: z.boolean().default(false),
 }
 
-export const siteSettingsSchema = z.object(settingsSchemas)
-
 export const transformSettings = (settings) => {
   const settingsMap = keyBy(settings, 'id')
 

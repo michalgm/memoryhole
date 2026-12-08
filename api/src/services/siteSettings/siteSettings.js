@@ -13,120 +13,73 @@ import { settingsSchemas, transformSettings } from './siteSettings.validation'
 const ENCRYPTED_SETTINGS = ['smtp_pass']
 export const ENCRYPTED_SETTING_SENTINEL = '__REDACTED__'
 
-const redactSettings = (settings) =>
-  settings.map((s) =>
-    ENCRYPTED_SETTINGS.includes(s.id)
+const redactSettings = (settings) => {
+  return settings.map((s) => {
+    return ENCRYPTED_SETTINGS.includes(s.id)
       ? { ...s, value: s.value ? ENCRYPTED_SETTING_SENTINEL : '' }
       : s
-  )
+  })
+}
 
-const prepareUpdate = (input) => {
-  input.updated_by = { connect: { id: context.currentUser.id } }
-  if (!settingsSchemas[input.id]) {
-    throw new Error(`Invalid setting id: ${input.id}`)
+const prepareUpdate = (setting, current) => {
+  const schema = settingsSchemas[setting.id]
+  if (!schema) throw new UserInputError(`Invalid setting id: ${setting.id}`)
+
+  const merged =
+    current && typeof current === 'object'
+      ? merge({ ...current }, setting.value)
+      : setting.value
+  const result = schema.safeParse(merged)
+  if (!result.success) {
+    throw new UserInputError(
+      result.error.issues.map((i) => i.message).join(', ')
+    )
   }
 
-  try {
-    settingsSchemas[input.id].parse(input.value)
-  } catch (error) {
-    if (error.name === 'ZodError') {
-      throw new UserInputError(
-        error.issues.map((issue) => issue.message).join(', ')
-      )
-    }
-    throw new UserInputError(error.message)
+  const shouldEncrypt =
+    ENCRYPTED_SETTINGS.includes(setting.id) && result.data !== ''
+  return {
+    ...setting,
+    value: shouldEncrypt ? encrypt(result.data) : result.data,
+    updated_by: { connect: { id: context.currentUser.id } },
   }
-  return input
 }
 
 export const siteSettings = async ({ ids } = {}) => {
-  const where = ids ? { id: { in: ids } } : {}
-  const settings = await db.siteSetting.findMany({ where })
-  const transformed = redactSettings(transformSettings(settings))
-  if (!ids) {
-    return transformed
-  }
-  return transformed.filter((s) => ids.includes(s.id))
+  const all = redactSettings(transformSettings(await db.siteSetting.findMany()))
+  return ids ? all.filter((s) => ids.includes(s.id)) : all
 }
 
-export const siteSetting = ({ id }) => {
-  return db.siteSetting.findUnique({
-    where: { id },
-  })
-}
-
-export const createSiteSetting = async ({ input }) => {
-  prepareUpdate(input)
-  const res = await db.siteSetting.create({
-    data: input,
-  })
-  await updateSettingsCache(db)
-  return res
-}
-
-export const upsertSiteSetting = async ({ input }) => {
-  prepareUpdate(input)
-  const res = await db.siteSetting.upsert({
-    where: { id: input.id },
-    create: input,
-    update: input,
-  })
-  await updateSettingsCache(db)
-  return res
-}
+export const siteSetting = async ({ id }) =>
+  (await siteSettings({ ids: [id] }))[0] ?? null
 
 export const bulkUpsertSiteSetting = async ({ input }) => {
   await db.$transaction(async (tx) => {
-    const currentSettings = keyBy(await tx.siteSetting.findMany(), 'id')
-
-    const promises = input.map(async (setting) => {
-      // Never overwrite an encrypted setting with blank or sentinel — skip if unchanged
-      if (
-        ENCRYPTED_SETTINGS.includes(setting.id) &&
-        (setting.value == null || setting.value === ENCRYPTED_SETTING_SENTINEL)
-      ) {
-        return
-      }
-
-      const current = currentSettings[setting.id]?.value
-      if (current && typeof current === 'object') {
-        delete current.updated_by
-        delete current.updated_at
-        setting.value = merge(current, setting.value)
-      }
-      prepareUpdate(setting)
-
-      if (ENCRYPTED_SETTINGS.includes(setting.id) && setting.value) {
-        setting.value = encrypt(setting.value)
-      }
-
-      return tx.siteSetting.upsert({
-        where: { id: setting.id },
-        create: setting,
-        update: setting,
+    const current = keyBy(await tx.siteSetting.findMany(), 'id')
+    // validate everything before writing anything
+    const updates = input
+      .filter(
+        (setting) =>
+          !ENCRYPTED_SETTINGS.includes(setting.id) ||
+          (setting.value != null &&
+            setting.value !== ENCRYPTED_SETTING_SENTINEL)
+      )
+      .map((s) => prepareUpdate(s, current[s.id]?.value))
+    for (const data of updates) {
+      await tx.siteSetting.upsert({
+        where: { id: data.id },
+        create: data,
+        update: data,
       })
-    })
-    return Promise.all(promises)
+    }
   })
   await updateSettingsCache(db)
   return siteSettings()
 }
 
 export const updateSiteSetting = async ({ id, input }) => {
-  input = prepareUpdate({ id, ...input })
-  const res = await db.siteSetting.update({
-    data: input,
-    where: { id },
-  })
-  await updateSettingsCache(db)
-  return res
-}
-export const deleteSiteSetting = async ({ id }) => {
-  const res = await db.siteSetting.delete({
-    where: { id },
-  })
-  await updateSettingsCache(db)
-  return res
+  await bulkUpsertSiteSetting({ input: [{ id, ...input }] })
+  return siteSetting({ id })
 }
 
 export const SiteSetting = {

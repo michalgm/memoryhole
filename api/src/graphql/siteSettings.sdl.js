@@ -14,14 +14,8 @@ export const schema = gql`
     siteSetting(id: String!): SiteSetting @requireAuth(minRole: "Restricted")
   }
 
-  input CreateSiteSettingInput {
-    id: String!
-    description: String
-    value: JSON!
-  }
-
   input UpsertSiteSettingInput {
-    id: String
+    id: String!
     description: String
     value: JSON!
   }
@@ -32,15 +26,12 @@ export const schema = gql`
   }
 
   extend type Mutation {
-    createSiteSetting(input: CreateSiteSettingInput!): SiteSetting! @requireAuth
-    upsertSiteSetting(input: UpsertSiteSettingInput!): SiteSetting! @requireAuth
     updateSiteSetting(
       id: String!
       input: UpdateSiteSettingInput!
-    ): SiteSetting! @requireAuth
+    ): SiteSetting! @requireAuth(minRole: "Admin")
     bulkUpsertSiteSetting(input: [UpsertSiteSettingInput]!): [SiteSetting]!
-      @requireAuth
-    deleteSiteSetting(id: String!): SiteSetting! @requireAuth
-    sendTestEmail(to: String!): Boolean! @requireAuth
+      @requireAuth(minRole: "Admin")
+    sendTestEmail(to: String!): Boolean! @requireAuth(minRole: "Admin")
   }
 `
