@@ -240,12 +240,6 @@ export type CreateOptionSetValueInput = {
   value: Scalars['String']['input'];
 };
 
-export type CreateSiteSettingInput = {
-  description?: InputMaybe<Scalars['String']['input']>;
-  id: Scalars['String']['input'];
-  value: Scalars['JSON']['input'];
-};
-
 export type CreateTableViewInput = {
   created_at?: InputMaybe<Scalars['DateTime']['input']>;
   created_by_id?: InputMaybe<Scalars['Int']['input']>;
@@ -355,7 +349,6 @@ export type Mutation = {
   createLog: Log;
   createOptionSet: OptionSet;
   createOptionSetValue: OptionSetValue;
-  createSiteSetting: SiteSetting;
   createTableView: TableView;
   createUser: User;
   deleteAction: Action;
@@ -366,7 +359,6 @@ export type Mutation = {
   deleteLog: Log;
   deleteOptionSet: OptionSet;
   deleteOptionSetValue: OptionSetValue;
-  deleteSiteSetting: SiteSetting;
   deleteTableView: TableView;
   deleteUser: User;
   mergeArrests: Arrest;
@@ -383,7 +375,6 @@ export type Mutation = {
   updateSiteSetting: SiteSetting;
   updateTableView: TableView;
   updateUser: User;
-  upsertSiteSetting: SiteSetting;
 };
 
 
@@ -455,11 +446,6 @@ export type MutationCreateOptionSetValueArgs = {
 };
 
 
-export type MutationCreateSiteSettingArgs = {
-  input: CreateSiteSettingInput;
-};
-
-
 export type MutationCreateTableViewArgs = {
   input: CreateTableViewInput;
 };
@@ -503,11 +489,6 @@ export type MutationDeleteOptionSetArgs = {
 
 export type MutationDeleteOptionSetValueArgs = {
   id: Scalars['Int']['input'];
-};
-
-
-export type MutationDeleteSiteSettingArgs = {
-  id: Scalars['String']['input'];
 };
 
 
@@ -596,11 +577,6 @@ export type MutationUpdateTableViewArgs = {
 export type MutationUpdateUserArgs = {
   id: Scalars['Int']['input'];
   input: UpdateUserInput;
-};
-
-
-export type MutationUpsertSiteSettingArgs = {
-  input: UpsertSiteSettingInput;
 };
 
 export type OptionSet = {
@@ -969,7 +945,7 @@ export type UpdateUserInput = {
 
 export type UpsertSiteSettingInput = {
   description?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['String']['input']>;
+  id: Scalars['String']['input'];
   value: Scalars['JSON']['input'];
 };
 
@@ -1110,7 +1086,6 @@ export type ResolversTypes = {
   CreateOptionSetInput: CreateOptionSetInput;
   CreateOptionSetInputValueInput: CreateOptionSetInputValueInput;
   CreateOptionSetValueInput: CreateOptionSetValueInput;
-  CreateSiteSettingInput: CreateSiteSettingInput;
   CreateTableViewInput: CreateTableViewInput;
   CreateUserInput: CreateUserInput;
   CustomSchema: ResolverTypeWrapper<CustomSchema>;
@@ -1174,7 +1149,6 @@ export type ResolversParentTypes = {
   CreateOptionSetInput: CreateOptionSetInput;
   CreateOptionSetInputValueInput: CreateOptionSetInputValueInput;
   CreateOptionSetValueInput: CreateOptionSetValueInput;
-  CreateSiteSettingInput: CreateSiteSettingInput;
   CreateTableViewInput: CreateTableViewInput;
   CreateUserInput: CreateUserInput;
   CustomSchema: CustomSchema;
@@ -1417,7 +1391,6 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   createLog?: Resolver<ResolversTypes['Log'], ParentType, ContextType, RequireFields<MutationCreateLogArgs, 'input'>>;
   createOptionSet?: Resolver<ResolversTypes['OptionSet'], ParentType, ContextType, RequireFields<MutationCreateOptionSetArgs, 'input'>>;
   createOptionSetValue?: Resolver<ResolversTypes['OptionSetValue'], ParentType, ContextType, RequireFields<MutationCreateOptionSetValueArgs, 'input'>>;
-  createSiteSetting?: Resolver<ResolversTypes['SiteSetting'], ParentType, ContextType, RequireFields<MutationCreateSiteSettingArgs, 'input'>>;
   createTableView?: Resolver<ResolversTypes['TableView'], ParentType, ContextType, RequireFields<MutationCreateTableViewArgs, 'input'>>;
   createUser?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationCreateUserArgs, 'input'>>;
   deleteAction?: Resolver<ResolversTypes['Action'], ParentType, ContextType, RequireFields<MutationDeleteActionArgs, 'id'>>;
@@ -1427,7 +1400,6 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   deleteLog?: Resolver<ResolversTypes['Log'], ParentType, ContextType, RequireFields<MutationDeleteLogArgs, 'id'>>;
   deleteOptionSet?: Resolver<ResolversTypes['OptionSet'], ParentType, ContextType, RequireFields<MutationDeleteOptionSetArgs, 'id'>>;
   deleteOptionSetValue?: Resolver<ResolversTypes['OptionSetValue'], ParentType, ContextType, RequireFields<MutationDeleteOptionSetValueArgs, 'id'>>;
-  deleteSiteSetting?: Resolver<ResolversTypes['SiteSetting'], ParentType, ContextType, RequireFields<MutationDeleteSiteSettingArgs, 'id'>>;
   deleteTableView?: Resolver<ResolversTypes['TableView'], ParentType, ContextType, RequireFields<MutationDeleteTableViewArgs, 'id'>>;
   deleteUser?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationDeleteUserArgs, 'id'>>;
   mergeArrests?: Resolver<ResolversTypes['Arrest'], ParentType, ContextType, RequireFields<MutationMergeArrestsArgs, 'id' | 'input' | 'merge_id'>>;
@@ -1443,7 +1415,6 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   updateSiteSetting?: Resolver<ResolversTypes['SiteSetting'], ParentType, ContextType, RequireFields<MutationUpdateSiteSettingArgs, 'id' | 'input'>>;
   updateTableView?: Resolver<ResolversTypes['TableView'], ParentType, ContextType, RequireFields<MutationUpdateTableViewArgs, 'id' | 'input'>>;
   updateUser?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationUpdateUserArgs, 'id' | 'input'>>;
-  upsertSiteSetting?: Resolver<ResolversTypes['SiteSetting'], ParentType, ContextType, RequireFields<MutationUpsertSiteSettingArgs, 'input'>>;
 };
 
 export type OptionSetResolvers<ContextType = any, ParentType extends ResolversParentTypes['OptionSet'] = ResolversParentTypes['OptionSet']> = {
@@ -1858,16 +1829,6 @@ export const aCreateOptionSetValueInput = (overrides?: Partial<CreateOptionSetVa
     };
 };
 
-export const aCreateSiteSettingInput = (overrides?: Partial<CreateSiteSettingInput>, _relationshipsToOmit: Set<string> = new Set()): CreateSiteSettingInput => {
-    const relationshipsToOmit: Set<string> = new Set(_relationshipsToOmit);
-    relationshipsToOmit.add('CreateSiteSettingInput');
-    return {
-        description: overrides && overrides.hasOwnProperty('description') ? overrides.description! : faker.lorem.paragraph(),
-        id: overrides && overrides.hasOwnProperty('id') ? overrides.id! : faker.lorem.word(),
-        value: overrides && overrides.hasOwnProperty('value') ? overrides.value! : faker.lorem.word(),
-    };
-};
-
 export const aCreateTableViewInput = (overrides?: Partial<CreateTableViewInput>, _relationshipsToOmit: Set<string> = new Set()): CreateTableViewInput => {
     const relationshipsToOmit: Set<string> = new Set(_relationshipsToOmit);
     relationshipsToOmit.add('CreateTableViewInput');
@@ -2005,7 +1966,6 @@ export const aMutation = (overrides?: Partial<Mutation>, _relationshipsToOmit: S
         createLog: overrides && overrides.hasOwnProperty('createLog') ? overrides.createLog! : relationshipsToOmit.has('Log') ? {} as Log : aLog({}, relationshipsToOmit),
         createOptionSet: overrides && overrides.hasOwnProperty('createOptionSet') ? overrides.createOptionSet! : relationshipsToOmit.has('OptionSet') ? {} as OptionSet : anOptionSet({}, relationshipsToOmit),
         createOptionSetValue: overrides && overrides.hasOwnProperty('createOptionSetValue') ? overrides.createOptionSetValue! : relationshipsToOmit.has('OptionSetValue') ? {} as OptionSetValue : anOptionSetValue({}, relationshipsToOmit),
-        createSiteSetting: overrides && overrides.hasOwnProperty('createSiteSetting') ? overrides.createSiteSetting! : relationshipsToOmit.has('SiteSetting') ? {} as SiteSetting : aSiteSetting({}, relationshipsToOmit),
         createTableView: overrides && overrides.hasOwnProperty('createTableView') ? overrides.createTableView! : relationshipsToOmit.has('TableView') ? {} as TableView : aTableView({}, relationshipsToOmit),
         createUser: overrides && overrides.hasOwnProperty('createUser') ? overrides.createUser! : relationshipsToOmit.has('User') ? {} as User : aUser({}, relationshipsToOmit),
         deleteAction: overrides && overrides.hasOwnProperty('deleteAction') ? overrides.deleteAction! : relationshipsToOmit.has('Action') ? {} as Action : anAction({}, relationshipsToOmit),
@@ -2015,7 +1975,6 @@ export const aMutation = (overrides?: Partial<Mutation>, _relationshipsToOmit: S
         deleteLog: overrides && overrides.hasOwnProperty('deleteLog') ? overrides.deleteLog! : relationshipsToOmit.has('Log') ? {} as Log : aLog({}, relationshipsToOmit),
         deleteOptionSet: overrides && overrides.hasOwnProperty('deleteOptionSet') ? overrides.deleteOptionSet! : relationshipsToOmit.has('OptionSet') ? {} as OptionSet : anOptionSet({}, relationshipsToOmit),
         deleteOptionSetValue: overrides && overrides.hasOwnProperty('deleteOptionSetValue') ? overrides.deleteOptionSetValue! : relationshipsToOmit.has('OptionSetValue') ? {} as OptionSetValue : anOptionSetValue({}, relationshipsToOmit),
-        deleteSiteSetting: overrides && overrides.hasOwnProperty('deleteSiteSetting') ? overrides.deleteSiteSetting! : relationshipsToOmit.has('SiteSetting') ? {} as SiteSetting : aSiteSetting({}, relationshipsToOmit),
         deleteTableView: overrides && overrides.hasOwnProperty('deleteTableView') ? overrides.deleteTableView! : relationshipsToOmit.has('TableView') ? {} as TableView : aTableView({}, relationshipsToOmit),
         deleteUser: overrides && overrides.hasOwnProperty('deleteUser') ? overrides.deleteUser! : relationshipsToOmit.has('User') ? {} as User : aUser({}, relationshipsToOmit),
         mergeArrests: overrides && overrides.hasOwnProperty('mergeArrests') ? overrides.mergeArrests! : relationshipsToOmit.has('Arrest') ? {} as Arrest : anArrest({}, relationshipsToOmit),
@@ -2031,7 +1990,6 @@ export const aMutation = (overrides?: Partial<Mutation>, _relationshipsToOmit: S
         updateSiteSetting: overrides && overrides.hasOwnProperty('updateSiteSetting') ? overrides.updateSiteSetting! : relationshipsToOmit.has('SiteSetting') ? {} as SiteSetting : aSiteSetting({}, relationshipsToOmit),
         updateTableView: overrides && overrides.hasOwnProperty('updateTableView') ? overrides.updateTableView! : relationshipsToOmit.has('TableView') ? {} as TableView : aTableView({}, relationshipsToOmit),
         updateUser: overrides && overrides.hasOwnProperty('updateUser') ? overrides.updateUser! : relationshipsToOmit.has('User') ? {} as User : aUser({}, relationshipsToOmit),
-        upsertSiteSetting: overrides && overrides.hasOwnProperty('upsertSiteSetting') ? overrides.upsertSiteSetting! : relationshipsToOmit.has('SiteSetting') ? {} as SiteSetting : aSiteSetting({}, relationshipsToOmit),
     };
 };
 
