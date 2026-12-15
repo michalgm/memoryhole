@@ -7,11 +7,11 @@
     "web"
   ],
   "devDependencies": {
-    "@cedarjs/cli-data-migrate": "7.1.0",
-    "@cedarjs/cli-storybook-vite": "7.1.0",
-    "@cedarjs/core": "7.1.0",
-    "@cedarjs/project-config": "7.1.0",
-    "@cedarjs/realtime": "7.1.0",
+    "@cedarjs/cli-data-migrate": "7.2.1",
+    "@cedarjs/cli-storybook-vite": "7.2.1",
+    "@cedarjs/core": "7.2.1",
+    "@cedarjs/project-config": "7.2.1",
+    "@cedarjs/realtime": "7.2.1",
     "@cedarjs/studio": "^2.0.1",
     "@faker-js/faker": "^9.9.0",
     "@graphql-codegen/cli": "^7.4.6",
@@ -30,7 +30,7 @@
   "version": "0.32.0",
   "packageManager": "yarn@4.17.0",
   "dependencies": {
-    "@cedarjs/eslint-config": "7.1.0",
+    "@cedarjs/eslint-config": "7.2.1",
     "vitest": "4.1.12"
   },
   "resolutions": {
