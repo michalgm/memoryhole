@@ -37,7 +37,7 @@
     "vite": "7.3.7"
   },
   "scripts": {
-    "release": "sh -c 'if git diff-index --quiet HEAD --; then release-it --no-npm.publish ${INCREMENT:+--increment=$INCREMENT}; else git stash && release-it --no-npm.publish ${INCREMENT:+--increment=$INCREMENT} && git stash pop; fi'",
+    "release": "sh -c 'if git diff-index --quiet HEAD --; then release-it --no-npm.publish ${0:+--increment=$0}; else git stash && release-it --no-npm.publish ${0:+--increment=$0} && git stash pop; fi'",
     "refresh-mocks": "yarn graphql-codegen"
   },
   "msw": {
