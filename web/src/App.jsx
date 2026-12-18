@@ -23,8 +23,9 @@ import FatalErrorPage from 'src/pages/FatalErrorPage'
 import Routes from 'src/Routes'
 
 import { AuthProvider, useAuth } from './auth'
+import SessionManager from './components/SessionManager'
 import { SnackBarProvider } from './components/utils/SnackBar'
-import ErrorHandler from './lib/ErrorHandler'
+import ErrorHandler, { blockExpiredSessionLink } from './lib/ErrorHandler'
 import theme from './theme'
 const removeTypenameLink = removeTypenameFromVariables()
 // Inject error handler into Apollo Link chain
@@ -32,7 +33,9 @@ const link = (rwlinks) =>
   ApolloLink.from([
     ErrorHandler,
     removeTypenameLink,
-    ...rwlinks.map((l) => l.link),
+    ...rwlinks.flatMap((l) =>
+      l.name === 'authMiddleware' ? [l.link, blockExpiredSessionLink] : [l.link]
+    ),
   ])
 
 const graphQLClientConfig = {
@@ -67,6 +70,7 @@ const App = () => {
                         cancellationButtonProps: { variant: 'outlined' },
                       }}
                     >
+                      <SessionManager />
                       <Routes />
                     </ConfirmProvider>
                   </LocalizationProvider>

@@ -8,7 +8,7 @@ import { sendReset, tokenExpireHours } from 'src/lib/authHelpers'
 import { db } from 'src/lib/db'
 
 const login_expire_hours = 6
-// const login_expire_hours = 1 / 60 / 10
+// const login_expire_hours = 30 / (60 * 60)
 
 export const validateUserExpiration = (user) => {
   if (user.expiresAt && new Date(user.expiresAt) < Date.now()) {
@@ -23,6 +23,14 @@ export const passwordValidation = (_password) => {
   }
   return true
 }
+
+// How long a user will remain logged in, in seconds
+export const SESSION_EXPIRES_SECONDS = 60 * 60 * login_expire_hours
+
+// Stored in the dbAuth session so getCurrentUser can enforce expiry and tell
+// the client how long is left. Must match the cookie lifetime (login.expires).
+export const calcSessionExpiresAt = () =>
+  Date.now() + 1000 * SESSION_EXPIRES_SECONDS
 
 export const handler = async (event, context) => {
   const forgotPasswordOptions = {
@@ -91,7 +99,10 @@ export const handler = async (event, context) => {
       ) {
         throw Error('Login restricted to localhost')
       }
-      return user
+      return {
+        ...user,
+        sessionExpiresAt: calcSessionExpiresAt(),
+      }
     },
 
     errors: {
@@ -104,8 +115,7 @@ export const handler = async (event, context) => {
       incorrectPassword: 'Login failed - check email and password',
     },
 
-    // How long a user will remain logged in, in seconds
-    expires: 60 * 60 * login_expire_hours,
+    expires: SESSION_EXPIRES_SECONDS,
   }
 
   const resetPasswordOptions = {
@@ -119,7 +129,11 @@ export const handler = async (event, context) => {
           'Your password has been reset successfully. However, your account has expired. Please contact an administrator to reactivate your account.'
         )
       }
-      return user
+      // Don't log in automatically: dbAuth builds that session from the DB
+      // user rather than this return value, so it would have no
+      // sessionExpiresAt (no expiry warning, no server-side enforcement).
+      // The user signs in normally instead.
+      return false
     },
 
     // If `false` then the new password MUST be different from the current one
@@ -198,6 +212,7 @@ export const handler = async (event, context) => {
       'access_date_min',
       'access_date_threshold',
       'expiresAt',
+      'sessionExpiresAt',
     ],
     // A map of what dbAuth calls a field to what your database calls it.
     // `id` is whatever column you use to uniquely identify a user (probably

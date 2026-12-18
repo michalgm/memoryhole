@@ -1,6 +1,5 @@
-import { TextFieldElement } from 'react-hook-form-mui'
-
 import { useAuth } from 'src/auth'
+import { EmailField } from 'src/components/AuthForm'
 
 import { AuthManage } from '../LoginPage/LoginPage'
 
@@ -20,21 +19,8 @@ const ForgotPasswordPage = () => {
         )
       }}
     >
-      <TextFieldElement
-        fullWidth
-        name="email"
-        label="Email"
-        id="email"
-        autoComplete="username"
-        autoFocus // eslint-disable-line jsx-a11y/no-autofocus
-        rules={{
-          required: 'Email is required',
-          validate: (value) =>
-            !value ||
-            /^[^@\s]+@[^.\s]+\.[^\s]+$/.test(value) ||
-            'Email must be formatted like an email',
-        }}
-      />
+      {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
+      <EmailField autoFocus />
     </AuthManage>
   )
 }

@@ -35,6 +35,12 @@ export const getCurrentUser = async (session) => {
     throw new Error('Invalid session')
   }
 
+  // Set at login (see functions/auth.js). Older sessions don't have it.
+  const sessionExpiresAt = session.sessionExpiresAt ?? null
+  if (sessionExpiresAt && Date.now() > sessionExpiresAt) {
+    return null
+  }
+
   const { role, ...user } = await db.user.findUnique({
     where: { id: session.id },
     select: {
@@ -50,8 +56,14 @@ export const getCurrentUser = async (session) => {
     },
   })
   const roles = validateUserExpiration(user) ? [role] : ['Restricted']
-
-  return { ...user, roles }
+  // sessionExpiresAt identifies the session; sessionExpiresIn lets the client
+  // count down without depending on its clock matching ours.
+  return {
+    ...user,
+    roles,
+    sessionExpiresAt,
+    sessionExpiresIn: sessionExpiresAt && sessionExpiresAt - Date.now(),
+  }
 }
 
 /**

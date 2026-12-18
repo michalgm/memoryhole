@@ -1,78 +1,26 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
-import { Key } from '@mui/icons-material'
-import { Box, Container, Paper, Stack, Typography } from '@mui/material'
-import { FormContainer, TextFieldElement } from 'react-hook-form-mui'
+import { Box, Container, Paper, Typography } from '@mui/material'
 
 import { navigate, routes, useLocation } from '@cedarjs/router'
 import { Metadata } from '@cedarjs/web'
 
 import { useAuth } from 'src/auth'
+import { EmailField, PasswordField, LoginForm } from 'src/components/AuthForm'
 import Link from 'src/components/utils/Link'
-import LoadingButton from 'src/components/utils/LoadingButton'
-import { useDisplayError, useSnackbar } from 'src/components/utils/SnackBar'
-
-export const ModalCard = ({ children, sx = {}, ...props }) => {
-  return (
-    <Container maxWidth="xs">
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          ...sx,
-        }}
-      >
-        <Paper sx={{ width: '100%', overflow: 'hidden' }}>
-          <Stack direction="column" alignItems={'center'}>
-            <Box
-              sx={{
-                bgcolor: 'primary.light',
-                width: '100%',
-                p: 2,
-                textAlign: 'center',
-              }}
-            >
-              <Typography
-                variant="h5"
-                sx={{
-                  fontWeight: 600,
-                  fontSize: `1.5rem`,
-                  color: 'contrast.main',
-                }}
-              >
-                {props.title}
-              </Typography>
-            </Box>
-
-            <Box sx={{ width: '100%', p: 4 }}>
-              <Stack direction="column" spacing={2} alignItems={'center'}>
-                {children}
-              </Stack>
-            </Box>
-          </Stack>
-        </Paper>
-      </Box>
-    </Container>
-  )
-}
 
 export const AuthManage = ({
   title,
-  children,
   action,
   monitorAuth = false,
   postButtonElements = [],
   header,
   onSuccess,
+  children,
 }) => {
   const { isAuthenticated, logOut, getCurrentUser } = useAuth()
   const { search } = useLocation()
   const [checkedAuth, setCheckedAuth] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const { openSnackbar } = useSnackbar()
-  const displayError = useDisplayError()
 
   const redirect = useCallback(() => {
     const params = new URLSearchParams(search)
@@ -119,38 +67,6 @@ export const AuthManage = ({
     monitorAuth,
   ])
 
-  const emailRef = useRef(null)
-  useEffect(() => {
-    emailRef.current?.focus()
-  }, [])
-
-  const onSubmit = async (data) => {
-    setLoading(true)
-    let response
-    try {
-      response = await action(data)
-    } catch (error) {
-      response.error = error
-    }
-    if (response.error || response.errors) {
-      displayError(response.error || response.errors)
-    } else {
-      try {
-        onSuccess &&
-          (await onSuccess({
-            response,
-            data,
-            redirect,
-            openSnackbar,
-            displayError,
-          }))
-      } catch (error) {
-        displayError(error)
-      }
-    }
-    setLoading(false)
-  }
-
   return (
     <>
       <Metadata title={title} />
@@ -160,7 +76,7 @@ export const AuthManage = ({
             sx={{
               color: 'primary.main',
               p: 5,
-              mb: 2,
+              pb: 2,
               textAlign: 'center',
               fontWeight: 500,
               letterSpacing: 0,
@@ -172,33 +88,29 @@ export const AuthManage = ({
         </header>
       )}
       <main>
-        <FormContainer
-          defaultValues={{}}
-          onSuccess={onSubmit}
-          autoComplete="on"
-        >
-          <ModalCard
-            title={title}
+        <Container maxWidth="xs">
+          <Box
             sx={{
-              pt: header ? 0 : 5,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              alignItems: 'center',
+              pt: 5,
             }}
           >
-            {children}
-            <LoadingButton
-              loading={loading}
-              sx={{ width: '100%' }}
-              type="submit"
-              size="large"
-              variant="contained"
-              color="primary"
-              containerProps={{ sx: { width: '100%' } }}
-              startIcon={<Key />}
-            >
-              {title}
-            </LoadingButton>
-            {postButtonElements}
-          </ModalCard>
-        </FormContainer>
+            <Paper sx={{ width: '100%', overflow: 'hidden' }}>
+              <LoginForm
+                postButtonElements={postButtonElements}
+                onSuccess={onSuccess}
+                action={action}
+                title={title}
+                redirect={redirect}
+              >
+                {children}
+              </LoginForm>
+            </Paper>
+          </Box>
+        </Container>
       </main>
     </>
   )
@@ -231,33 +143,9 @@ const LoginPage = () => {
         </Box>,
       ]}
     >
-      <TextFieldElement
-        fullWidth
-        name="email"
-        label="Email"
-        id="email"
-        autoComplete="username"
-        autoFocus // eslint-disable-line jsx-a11y/no-autofocus
-        rules={{
-          required: 'Email is required',
-          validate: (value) =>
-            !value ||
-            /^[^@\s]+@[^.\s]+\.[^\s]+$/.test(value) ||
-            'Email must be formatted like an email',
-        }}
-      />
-      <TextFieldElement
-        fullWidth
-        sx={{ pb: 2 }}
-        id="password"
-        name="password"
-        label="Password"
-        type="password"
-        autoComplete="current-password"
-        rules={{
-          required: 'Password is required',
-        }}
-      />
+      {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
+      <EmailField autoFocus />
+      <PasswordField />
     </AuthManage>
   )
 }

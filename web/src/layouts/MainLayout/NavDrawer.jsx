@@ -35,7 +35,7 @@ import AccountBoxMultipleOutline from 'mdi-material-ui/AccountBoxMultipleOutline
 
 import { Link, routes, useMatch } from '@cedarjs/router'
 
-import { useAuth } from 'src/auth'
+import { hardLogOut, useAuth } from 'src/auth'
 import HasRoleAccess from 'src/components/utils/HasRoleAccess'
 import { LEFT_DRAWER_WIDTH, LEFT_DRAWER_WIDTH_SMALL } from 'src/lib/AppContext'
 import dayjs from 'src/lib/dayjs'
@@ -166,7 +166,7 @@ const NavDrawer = ({ navOpen }) => {
                     confirmationText: 'Sign out',
                   })
                   if (confirmed) {
-                    logOut()
+                    hardLogOut(logOut)
                   }
                 }}
                 label="Sign out"

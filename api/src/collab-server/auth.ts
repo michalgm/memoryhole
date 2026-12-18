@@ -1,4 +1,8 @@
-import { Extension, onAuthenticatePayload } from '@hocuspocus/server'
+import {
+  beforeHandleMessagePayload,
+  Extension,
+  onAuthenticatePayload,
+} from '@hocuspocus/server'
 
 import { decryptSession, UserType } from '@cedarjs/auth-dbauth-api'
 
@@ -6,7 +10,24 @@ import { getCurrentUser } from 'src/lib/auth.js'
 import { db } from 'src/lib/db.js'
 import { checkUserRole } from 'src/lib/utils'
 
+// @hocuspocus/common's Unauthorized close code (not re-exported by the server).
+const UNAUTHORIZED_CODE = 4401
+
 export class JWTAuthExtension implements Extension {
+  // onAuthenticate only runs when the connection opens, so check the session
+  // again on every incoming message: once it has expired, close the
+  // connection instead of applying the message. (getCurrentUser puts
+  // sessionExpiresAt on the user; older sessions have none.)
+  async beforeHandleMessage({ context }: beforeHandleMessagePayload) {
+    const expiresAt = context.user?.sessionExpiresAt
+    if (expiresAt && Date.now() > expiresAt) {
+      throw Object.assign(new Error('Session expired'), {
+        code: UNAUTHORIZED_CODE,
+        reason: 'Session expired',
+      })
+    }
+  }
+
   async onAuthenticate(
     data: onAuthenticatePayload
   ): Promise<{ user: UserType }> {
@@ -34,7 +55,9 @@ export class JWTAuthExtension implements Extension {
       }
 
       // Get user information
-      const user: UserType = await getCurrentUser({ id: session.id })
+      // Pass the whole session so getCurrentUser can enforce sessionExpiresAt
+      // (it returns null for an expired session).
+      const user: UserType = await getCurrentUser(session)
       if (!user) {
         throw new Error('User not found')
       }

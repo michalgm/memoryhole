@@ -34,4 +34,6 @@ export const useDisplayError = () => displayErrorMock
 
 export const _getMockDisplayError = () => displayErrorMock
 
+export const globalDisplayError = vi.fn()
+
 export const SnackBarProvider = MockSnackbarProvider

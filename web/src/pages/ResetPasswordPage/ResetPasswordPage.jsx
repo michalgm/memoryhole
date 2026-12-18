@@ -1,16 +1,15 @@
 import { useEffect } from 'react'
 
-import { TextFieldElement } from 'react-hook-form-mui'
-
 import { navigate, routes } from '@cedarjs/router'
 
 import { useAuth } from 'src/auth'
+import { NewPasswordFields } from 'src/components/AuthForm'
 import { useDisplayError } from 'src/components/utils/SnackBar'
 
 import { AuthManage } from '../LoginPage/LoginPage'
 
 const ResetPasswordPage = ({ resetToken }) => {
-  const { reauthenticate, validateResetToken, resetPassword } = useAuth()
+  const { validateResetToken, resetPassword } = useAuth()
   const displayError = useDisplayError()
 
   useEffect(() => {
@@ -35,31 +34,11 @@ const ResetPasswordPage = ({ resetToken }) => {
         title="Reset Password"
         action={action}
         onSuccess={async ({ openSnackbar }) => {
-          openSnackbar('Password changed!')
-          try {
-            await reauthenticate()
-          } catch (e) {
-            displayError(e)
-          }
+          openSnackbar('Password changed! Please sign in.')
           navigate(routes.login())
         }}
       >
-        <TextFieldElement
-          fullWidth
-          sx={{ pb: 2 }}
-          id="password"
-          name="password"
-          label="New Password"
-          type="password"
-          autoComplete="new-password"
-          rules={{
-            required: 'Password is required',
-            minLength: {
-              value: 8,
-              message: 'Password must be at least 8 characters',
-            },
-          }}
-        />
+        <NewPasswordFields />
       </AuthManage>
     </>
   )
