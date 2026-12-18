@@ -4784,45 +4784,45 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hocuspocus/common@npm:^4.10.0":
-  version: 4.10.0
-  resolution: "@hocuspocus/common@npm:4.10.0"
+"@hocuspocus/common@npm:^4.11.0":
+  version: 4.11.0
+  resolution: "@hocuspocus/common@npm:4.11.0"
   dependencies:
     lib0: "npm:^0.2.119"
-  checksum: 10c0/5f7dde441433a1b2bc0f2bd12641c47658972479bc28ca4fb2302a71503719f34f98e07e103247c1f7cbe09ecfc4afceab7dceb532e9241c7b7bfcb10a057eb6
+  checksum: 10c0/b3d1f17f9fdef5777cf4502e8a6ef3c9d3997c67d547cb01e4ddc1bde38f64d15f696f7a20bb8f16a3dd4a36d0a742166b3e9aa7ec550feb18a0c4911c0121e4
   languageName: node
   linkType: hard
 
-"@hocuspocus/extension-database@npm:^4.10.0":
-  version: 4.10.0
-  resolution: "@hocuspocus/extension-database@npm:4.10.0"
+"@hocuspocus/extension-database@npm:^4.11.0":
+  version: 4.11.0
+  resolution: "@hocuspocus/extension-database@npm:4.11.0"
   dependencies:
-    "@hocuspocus/server": "npm:^4.10.0"
+    "@hocuspocus/server": "npm:^4.11.0"
   peerDependencies:
     yjs: ^13.6.8
-  checksum: 10c0/14f96c3a375a6a4f23310bcf56c99f0e2997029572285e5f59a2928666dfaac20e3e7df86a17cfc0a63e68f64006a5464bc379e488e9aeefe2b788e1fbee205e
+  checksum: 10c0/868a923709f6e969e61abc7d444f7506146d4cba2dff22299176b9b09ebf4bacdbaefac4265b6a4a0c2d77051210478fdaf223d4dd564ff95418fb275e14487b
   languageName: node
   linkType: hard
 
-"@hocuspocus/provider@npm:^4.10.0":
-  version: 4.10.0
-  resolution: "@hocuspocus/provider@npm:4.10.0"
+"@hocuspocus/provider@npm:^4.11.0":
+  version: 4.11.0
+  resolution: "@hocuspocus/provider@npm:4.11.0"
   dependencies:
-    "@hocuspocus/common": "npm:^4.10.0"
+    "@hocuspocus/common": "npm:^4.11.0"
     "@lifeomic/attempt": "npm:^3.1.0"
     lib0: "npm:^0.2.119"
   peerDependencies:
     y-protocols: ^1.0.6
     yjs: ^13.6.8
-  checksum: 10c0/99bfc7ea546c2c702f73b13f7569803e86e0ae8f4a7d87c502e8fe3da73db3cd4e1830750acd663a2f3c7a63c242a5f863873d3f62ac35326989effafdbff15b
+  checksum: 10c0/ce5ba7b272de00cbf3586f872ea132b7c58e95215c1691be28213942fc3f1161a5bea98bf9b8df757ac719b92b32e0c099db2526f0bc44a2eec0618768af9019
   languageName: node
   linkType: hard
 
-"@hocuspocus/server@npm:^4.10.0":
-  version: 4.10.0
-  resolution: "@hocuspocus/server@npm:4.10.0"
+"@hocuspocus/server@npm:^4.11.0":
+  version: 4.11.0
+  resolution: "@hocuspocus/server@npm:4.11.0"
   dependencies:
-    "@hocuspocus/common": "npm:^4.10.0"
+    "@hocuspocus/common": "npm:^4.11.0"
     async-mutex: "npm:^0.5.0"
     crossws: "npm:^0.4.16"
     kleur: "npm:^4.1.5"
@@ -4830,7 +4830,7 @@ __metadata:
   peerDependencies:
     y-protocols: ^1.0.6
     yjs: ^13.6.8
-  checksum: 10c0/252c3a049ff69c63d542bd1685f518c5dcd48e1ac3531bc4835f17af052f6d891164a31a77be6f6c5230630a93507611eed5f6a8acd16a0447cedabed1ddeb29
+  checksum: 10c0/a3344df11148b68874c962eef396c423bd2406b6d80c95963302ccd33d901748a008b465c7e2b6d69f3d670f0d6282ea52e00b3d5b544e3ec8c0c0681998e704
   languageName: node
   linkType: hard
 
@@ -10693,14 +10693,14 @@ __metadata:
     "@cedarjs/auth-dbauth-api": "npm:7.2.1"
     "@cedarjs/cli": "npm:7.2.1"
     "@cedarjs/graphql-server": "npm:7.2.1"
-    "@hocuspocus/extension-database": "npm:^4.10.0"
-    "@hocuspocus/provider": "npm:^4.10.0"
-    "@hocuspocus/server": "npm:^4.10.0"
+    "@hocuspocus/extension-database": "npm:^4.11.0"
+    "@hocuspocus/provider": "npm:^4.11.0"
+    "@hocuspocus/server": "npm:^4.11.0"
     "@prisma/adapter-pg": "npm:7.10.1"
     "@prisma/client": "npm:7.10.1"
     "@types/jsonwebtoken": "npm:^9.0.10"
     axios: "npm:^1.22.0"
-    axios-cookiejar-support: "npm:^7.0.0"
+    axios-cookiejar-support: "npm:^7.0.1"
     dayjs: "npm:^1.11.23"
     jsonwebtoken: "npm:^9.0.3"
     libsodium-wrappers: "npm:^0.8.4"
@@ -11074,15 +11074,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios-cookiejar-support@npm:^7.0.0":
-  version: 7.0.0
-  resolution: "axios-cookiejar-support@npm:7.0.0"
+"axios-cookiejar-support@npm:^7.0.1":
+  version: 7.0.1
+  resolution: "axios-cookiejar-support@npm:7.0.1"
   dependencies:
-    http-cookie-agent: "npm:^8.0.0"
+    http-cookie-agent: "npm:^9.0.0"
   peerDependencies:
     axios: ">=0.20.0"
     tough-cookie: ">=4.0.0"
-  checksum: 10c0/67c2ecd417adf0979dc0921a7199a9623810951bba007eb769dcb2ded54e9d95da92c979fba2d543b33089a3d9e96ea7070647497185b75001659891bc19675b
+  checksum: 10c0/7f12c5602e8abbc4fc10978814e5603a102a3a44bbd44b570e150014f4a41697bf195f2166ec4dc74178ff49c2ee09fbb1696292d1c4bba5920d415b9971854c
   languageName: node
   linkType: hard
 
@@ -15742,9 +15742,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"http-cookie-agent@npm:^8.0.0":
-  version: 8.0.0
-  resolution: "http-cookie-agent@npm:8.0.0"
+"http-cookie-agent@npm:^9.0.0":
+  version: 9.0.0
+  resolution: "http-cookie-agent@npm:9.0.0"
   dependencies:
     agent-base: "npm:^9.0.0"
   peerDependencies:
@@ -15753,7 +15753,7 @@ __metadata:
   peerDependenciesMeta:
     undici:
       optional: true
-  checksum: 10c0/6af0d7e41cccf173e9399844956e3491676d9803bbb3a47a7fe5bd6c4ed29d1ae4aa24609a2c819d3928c86a28e774ec8aeac604bf928ef6af9c36ba21582b97
+  checksum: 10c0/fbc669b0867a294ad69e2f47a80f50c797151b4e0a1b06de0d30bc9283dd9ca033e1f45a777d552d7144f6d27f3b51375b591e771a25d43f3cfbc9b902c86979
   languageName: node
   linkType: hard
 
@@ -18330,7 +18330,7 @@ __metadata:
     graphql-codegen-typescript-mock-data: "npm:^5.2.0"
     marked: "npm:^15.0.12"
     prisma: "npm:7.10.1"
-    release-it: "npm:^21.2.0"
+    release-it: "npm:^21.3.0"
     vitest: "npm:4.1.12"
   languageName: unknown
   linkType: soft
@@ -21141,9 +21141,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"release-it@npm:^21.2.0":
-  version: 21.2.0
-  resolution: "release-it@npm:21.2.0"
+"release-it@npm:^21.3.0":
+  version: 21.3.0
+  resolution: "release-it@npm:21.3.0"
   dependencies:
     "@inquirer/prompts": "npm:8.8.2"
     "@octokit/rest": "npm:22.0.1"
@@ -21169,7 +21169,7 @@ __metadata:
     wildcard-match: "npm:5.1.6"
   bin:
     release-it: bin/release-it.js
-  checksum: 10c0/0a9374893117bc0de437f7cd5bd88fdf7ec23cbfc3a35a554888599f4e709cd341fc2c12d008593a8ffd3b6f18d168500559845388632cb6d5334eeb9c59c063
+  checksum: 10c0/432593c8ab250f6ad30ff1eabe98ed862b327c5b1c1e9c7f11ec309b14e9473d83b025f28b5fc76de170983e57cdaeff2e85616359c82f5f6182f7a3227eebe1
   languageName: node
   linkType: hard
 
@@ -24097,7 +24097,7 @@ __metadata:
     "@emotion/react": "npm:^11.14.0"
     "@emotion/styled": "npm:^11.14.1"
     "@fontsource/roboto": "npm:^5.3.1"
-    "@hocuspocus/provider": "npm:^4.10.0"
+    "@hocuspocus/provider": "npm:^4.11.0"
     "@mui/icons-material": "npm:7.3.11"
     "@mui/material": "npm:7.3.11"
     "@mui/system": "npm:7.3.11"
