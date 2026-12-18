@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.34.0](https://github.com/michalgm/memoryhole/compare/v0.33.0...v0.34.0) (2026-12-18)
+
+### Features
+
+* **ui:** better auth expiration UX ([3a4b37b](https://github.com/michalgm/memoryhole/commit/3a4b37bbfe26b4158c1965c067dd81f74a055c65))
+
+### Bug Fixes
+
+* update release script ([90ef4ac](https://github.com/michalgm/memoryhole/commit/90ef4ac56f63313aee44ecf763f3c995d1fa3361))
+
 ## [0.33.0](https://github.com/michalgm/memoryhole/compare/v0.32.0...v0.33.0) (2026-12-15)
 
 ## [0.32.0](https://github.com/michalgm/memoryhole/compare/v0.31.0...v0.32.0) (2026-12-08)
