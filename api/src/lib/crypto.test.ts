@@ -1,6 +1,7 @@
 import { decrypt, encrypt, isEncrypted } from './crypto'
 
-const HEX_KEY = 'a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8'
+const HEX_KEY =
+  'a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8a1b2c3d4e5f6a7b8'
 
 describe('crypto', () => {
   beforeEach(() => {
@@ -24,7 +25,9 @@ describe('crypto', () => {
     })
 
     it('throws on ciphertext with wrong number of segments', () => {
-      expect(() => decrypt('only:two')).toThrow('Invalid encrypted value format')
+      expect(() => decrypt('only:two')).toThrow(
+        'Invalid encrypted value format'
+      )
       expect(() => decrypt('one')).toThrow('Invalid encrypted value format')
     })
 
